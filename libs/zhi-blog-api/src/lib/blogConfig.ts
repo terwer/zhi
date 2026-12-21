@@ -317,6 +317,45 @@ abstract class BlogConfig {
   public coverMode?: CoverMode
 
   /**
+   * 平台是否支持在发布时设置特色图片（featured image / 特写图）。
+   *
+   * 默认 false：只有确认支持该能力的平台才在平台配置中开启。
+   * 支持时发布层会展示特色图片表单，并把用户选择映射到平台原生字段。
+   */
+  public featuredImageEnabled?: boolean
+
+  /**
+   * 平台是否支持通过 YAML Front Matter 写入封面（如 Hexo 等静态站平台）。
+   *
+   * 默认 false：只有确认通过主题读取 YAML 封面字段的平台才在平台配置中开启；
+   * 开启后发布层会把解析并上传后的封面地址写入 Front Matter。
+   */
+  public yamlCoverEnabled?: boolean
+
+  /**
+   * YAML Front Matter 封面字段名，仅在 `yamlCoverEnabled` 开启时生效。
+   *
+   * 默认 "cover"；Hexo 等主题可配置为 "top_img"、"index_img" 等字段名。
+   */
+  public yamlCoverKey?: string
+
+  /**
+   * 平台是否支持在发布时选择文章发布状态（发布 / 草稿 / 私密）。
+   *
+   * 默认 false：发布状态目前主要由 MetaWeblog、WordPress 等平台提供，
+   * 不支持的平台保持关闭，避免发布表单出现无效选项。
+   */
+  public postStatusEnabled?: boolean
+
+  /**
+   * 平台是否支持在发布时自定义发布时间（`dateCreated` / publish time）。
+   *
+   * 默认 true：多数平台会通过 API 字段或 YAML Front Matter 使用发布时间；
+   * 不支持自定义发布时间的平台可在平台配置中显式关闭。
+   */
+  public publishTimeEnabled?: boolean
+
+  /**
    * 是否支持 PicGo 图片上传
    */
   public picgoPicbedSupported?: boolean
@@ -406,6 +445,11 @@ abstract class BlogConfig {
     this.cateSearchEnabled = false
     this.coverEnabled = false
     this.coverMode = CoverMode.Url
+    this.featuredImageEnabled = false
+    this.yamlCoverEnabled = false
+    this.yamlCoverKey = "cover"
+    this.postStatusEnabled = false
+    this.publishTimeEnabled = true
     this.picgoPicbedSupported = false
     this.bundledPicbedSupported = false
     this.picbedService = PicbedServiceTypeEnum.None
