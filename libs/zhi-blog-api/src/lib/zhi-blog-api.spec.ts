@@ -146,43 +146,43 @@ describe("zhiBlogApi", () => {
 
     expect(cfg).toBeInstanceOf(BlogConfig)
     expect(cfg.featuredImageEnabled).toBe(false)
-    expect(cfg.postStatusEnabled).toBe(false)
-    expect(cfg.publishTimeEnabled).toBe(true)
     expect(cfg.yamlCoverEnabled).toBe(false)
     expect(cfg.yamlCoverKey).toBe("cover")
+    expect(cfg.postStatusEnabled).toBe(false)
+    expect(cfg.publishTimeEnabled).toBe(true)
   })
 
   it("allows platform configs to override generic publish capability flags", () => {
     class PlatformConfig extends WebConfig {
       public override featuredImageEnabled = true
-      public override postStatusEnabled = true
-      public override publishTimeEnabled = false
       public override yamlCoverEnabled = true
       public override yamlCoverKey = "top_img"
+      public override postStatusEnabled = true
+      public override publishTimeEnabled = false
     }
 
     const cfg = new PlatformConfig("")
 
     expect(cfg.featuredImageEnabled).toBe(true)
-    expect(cfg.postStatusEnabled).toBe(true)
-    expect(cfg.publishTimeEnabled).toBe(false)
     expect(cfg.yamlCoverEnabled).toBe(true)
     expect(cfg.yamlCoverKey).toBe("top_img")
+    expect(cfg.postStatusEnabled).toBe(true)
+    expect(cfg.publishTimeEnabled).toBe(false)
   })
 
   it("allows capability flags to be toggled on an existing config instance", () => {
     const cfg = new WebConfig("")
 
     cfg.featuredImageEnabled = true
-    cfg.postStatusEnabled = true
-    cfg.publishTimeEnabled = false
     cfg.yamlCoverEnabled = true
     cfg.yamlCoverKey = "index_img"
+    cfg.postStatusEnabled = true
+    cfg.publishTimeEnabled = false
 
     expect(cfg.featuredImageEnabled).toBe(true)
-    expect(cfg.postStatusEnabled).toBe(true)
-    expect(cfg.publishTimeEnabled).toBe(false)
     expect(cfg.yamlCoverEnabled).toBe(true)
     expect(cfg.yamlCoverKey).toBe("index_img")
+    expect(cfg.postStatusEnabled).toBe(true)
+    expect(cfg.publishTimeEnabled).toBe(false)
   })
 })

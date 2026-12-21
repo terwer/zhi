@@ -2,4 +2,4 @@
 "zhi-blog-api": minor
 ---
 
-feat: add generic publish capability flags (`BlogConfig.featuredImageEnabled`, `BlogConfig.postStatusEnabled`, `BlogConfig.publishTimeEnabled`, `BlogConfig.yamlCoverEnabled`) and the paired Front Matter cover field name (`BlogConfig.yamlCoverKey`, defaulting to `"cover"`) shared by API and web platforms.
+feat: add common capability flags on `BlogConfig` for API and web platforms, grouped as cover capabilities (`featuredImageEnabled`, `yamlCoverEnabled`, `yamlCoverKey` defaulting to `"cover"`) and publish behavior controls (`postStatusEnabled`, `publishTimeEnabled`).
