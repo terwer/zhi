@@ -341,6 +341,14 @@ abstract class BlogConfig {
   public publishTimeEnabled?: boolean
 
   /**
+   * 平台是否支持通过 YAML Front Matter 写入封面（如 Hexo 等静态站平台）。
+   *
+   * 默认 false：只有确认通过主题读取 YAML 封面字段的平台才在平台配置中开启；
+   * 开启后发布层会把解析并上传后的封面地址写入 Front Matter。
+   */
+  public yamlCoverEnabled?: boolean
+
+  /**
    * 是否支持 PicGo 图片上传
    */
   public picgoPicbedSupported?: boolean
@@ -433,6 +441,7 @@ abstract class BlogConfig {
     this.featuredImageEnabled = false
     this.postStatusEnabled = false
     this.publishTimeEnabled = true
+    this.yamlCoverEnabled = false
     this.picgoPicbedSupported = false
     this.bundledPicbedSupported = false
     this.picbedService = PicbedServiceTypeEnum.None

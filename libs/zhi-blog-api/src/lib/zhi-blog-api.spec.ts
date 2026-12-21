@@ -148,6 +148,7 @@ describe("zhiBlogApi", () => {
     expect(cfg.featuredImageEnabled).toBe(false)
     expect(cfg.postStatusEnabled).toBe(false)
     expect(cfg.publishTimeEnabled).toBe(true)
+    expect(cfg.yamlCoverEnabled).toBe(false)
   })
 
   it("allows platform configs to override generic publish capability flags", () => {
@@ -155,6 +156,7 @@ describe("zhiBlogApi", () => {
       public override featuredImageEnabled = true
       public override postStatusEnabled = true
       public override publishTimeEnabled = false
+      public override yamlCoverEnabled = true
     }
 
     const cfg = new PlatformConfig("")
@@ -162,6 +164,7 @@ describe("zhiBlogApi", () => {
     expect(cfg.featuredImageEnabled).toBe(true)
     expect(cfg.postStatusEnabled).toBe(true)
     expect(cfg.publishTimeEnabled).toBe(false)
+    expect(cfg.yamlCoverEnabled).toBe(true)
   })
 
   it("allows capability flags to be toggled on an existing config instance", () => {
@@ -170,9 +173,11 @@ describe("zhiBlogApi", () => {
     cfg.featuredImageEnabled = true
     cfg.postStatusEnabled = true
     cfg.publishTimeEnabled = false
+    cfg.yamlCoverEnabled = true
 
     expect(cfg.featuredImageEnabled).toBe(true)
     expect(cfg.postStatusEnabled).toBe(true)
     expect(cfg.publishTimeEnabled).toBe(false)
+    expect(cfg.yamlCoverEnabled).toBe(true)
   })
 })
