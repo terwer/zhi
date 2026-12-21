@@ -1,5 +1,11 @@
 # zhi-blog-api
 
+## 1.88.0
+
+### Minor Changes
+
+- 5d2c9c7: feat: add common capability flags on `BlogConfig` for API and web platforms, grouped as cover capabilities (`featuredImageEnabled`, `yamlCoverEnabled`, `yamlCoverKey` defaulting to `"cover"`) and publish behavior controls (`postStatusEnabled`, `publishTimeEnabled`).
+
 ## 1.87.0
 
 ### Minor Changes

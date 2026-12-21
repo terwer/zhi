@@ -1,5 +1,12 @@
 # zhi-siyuan-api
 
+## 2.42.1
+
+### Patch Changes
+
+- Updated dependencies [5d2c9c7]
+  - zhi-blog-api@1.88.0
+
 ## 2.42.0
 
 ### Minor Changes
