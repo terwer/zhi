@@ -349,6 +349,13 @@ abstract class BlogConfig {
   public yamlCoverEnabled?: boolean
 
   /**
+   * YAML Front Matter 封面字段名，仅在 `yamlCoverEnabled` 开启时生效。
+   *
+   * 默认 "cover"；Hexo 等主题可配置为 "top_img"、"index_img" 等字段名。
+   */
+  public yamlCoverKey?: string
+
+  /**
    * 是否支持 PicGo 图片上传
    */
   public picgoPicbedSupported?: boolean
@@ -442,6 +449,7 @@ abstract class BlogConfig {
     this.postStatusEnabled = false
     this.publishTimeEnabled = true
     this.yamlCoverEnabled = false
+    this.yamlCoverKey = "cover"
     this.picgoPicbedSupported = false
     this.bundledPicbedSupported = false
     this.picbedService = PicbedServiceTypeEnum.None
